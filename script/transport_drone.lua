@@ -433,8 +433,7 @@ function transport_drone:update_sticker()
     self.background_rendering = rendering.draw_sprite
     {
       sprite = "utility/entity_info_dark_background",
-      target = self.entity,
-      target_offset = offset,
+      target = {entity = self.entity, offset = offset},
       surface = surface,
       only_in_alt_mode = true,
       x_scale = 0.6,
@@ -444,8 +443,7 @@ function transport_drone:update_sticker()
     self.item_rendering = rendering.draw_sprite
     {
       sprite = sprite,
-      target = self.entity,
-      target_offset = offset,
+      target = {entity = self.entity, offset = offset},
       surface = surface,
       only_in_alt_mode = true,
       x_scale = 0.6,
@@ -463,8 +461,7 @@ function transport_drone:update_sticker()
     self.background_rendering = rendering.draw_sprite
     {
       sprite = "utility/entity_info_dark_background",
-      target = self.entity,
-      target_offset = offset,
+      target = {entity = self.entity, offset = offset},
       surface = surface,
       only_in_alt_mode = true,
       x_scale = 0.6,
@@ -474,8 +471,7 @@ function transport_drone:update_sticker()
     self.item_rendering = rendering.draw_sprite
     {
       sprite = "fluid/"..get_fuel_fluid(),
-      target = self.entity,
-      target_offset = offset,
+      target = {entity = self.entity, offset = offset},
       surface = surface,
       only_in_alt_mode = true,
       x_scale = 0.6,

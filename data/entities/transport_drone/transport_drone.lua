@@ -28,11 +28,16 @@ end
 local shared = require("shared")
 
 local name = "transport-drone"
+-- Keep the existing category available to saves and integrations.
+util.ammo_category("transport-drone")
 
 
 local transport_drone_flags = {"placeable-off-grid", "not-in-kill-statistics"}
 
 local sprite_base = util.copy(data.raw.car.tank)
+local drone_working_sound = util.copy(sprite_base.working_sound.main_sounds[1].sound)
+drone_working_sound.audible_distance_modifier = 0.7
+drone_working_sound.volume = (drone_working_sound.volume or 1) * 0.5
 
 local tank_graphics = function (tint)
   local head_scale = 0.25 * (0.5 / 0.33)
@@ -107,7 +112,6 @@ local make_unit = function()
     localised_name = {name},
     icon = util.path("data/entities/transport_drone/transport-drone-icon.png"),
     icon_size = 112,
-    icon_mipmaps = 0,
     flags = transport_drone_flags,
     map_color = {b = 0.5, g = 1},
     enemy_map_color = {r = 1},
@@ -133,7 +137,7 @@ local make_unit = function()
     sticker_box = {{0, 0}, {0, 0}},
     collision_mask = shared.drone_collision_mask,
     max_pursue_distance = 64,
-    min_persue_time = (60 * 15),
+    min_pursue_time = (60 * 15),
     distraction_cooldown = (15),
     move_while_shooting = true,
     can_open_gates = true,
@@ -151,7 +155,6 @@ local make_unit = function()
       range = 0.5,
       ammo_type =
       {
-        category = util.ammo_category("transport-drone"),
         target_type = "entity",
         action =
         {
@@ -175,7 +178,6 @@ local make_unit = function()
     },
     vision_distance = 40,
     has_belt_immunity = true,
-    not_controllable = true,
     movement_speed = 0.15,
     distance_per_frame = 0.15,
     absorptions_to_join_attack = {pollution = 1000},
@@ -207,13 +209,10 @@ local make_unit = function()
         color = {r=1.0, g=1.0, b=1.0}
       }
     },
-    vehicle_impact_sound =  { filename = "__base__/sound/car-metal-impact.ogg", volume = 0.65 },
     working_sound =
     {
-      sound = sprite_base.working_sound.main_sounds[1].sound,
-      max_sounds_per_type = 5,
-      audible_distance_modifier = 0.7,
-      volume_multiplier = 0.5
+      sound = drone_working_sound,
+      max_sounds_per_prototype = 5
     },
     run_animation = tank_graphics(),
     affected_by_tiles = affected_by_tiles,

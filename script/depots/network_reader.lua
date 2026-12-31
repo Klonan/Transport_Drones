@@ -33,19 +33,34 @@ function network_reader.new(entity)
   setmetatable(depot, network_reader.metatable)
   depot:get_corpse()
 
+  depot:update_sticker()
+
+  return depot
+
+end
+
+function network_reader:update_sticker()
+  if self.rendering and self.rendering.valid then return end
+  local entity = self.entity
   local offset = network_reader.corpse_offsets[entity.direction]
-  rendering.draw_sprite
+  local target = {entity = entity, offset = {offset[1] / 2, offset[2] / 2}}
+  -- Earlier saves did not keep the arrow object. Reuse it so loading the fix
+  -- corrects existing readers without adding a second arrow.
+  for _, object in pairs(rendering.get_all_objects()) do
+    if object.type == "sprite" and object.sprite == "utility/fluid_indication_arrow" and object.target.entity == entity then
+      self.rendering = object
+      object.target = target
+      return
+    end
+  end
+  self.rendering = rendering.draw_sprite
   {
     sprite = "utility/fluid_indication_arrow",
     surface = entity.surface,
     only_in_alt_mode = true,
-    target = entity,
-    target_offset = {offset[1] / 2, offset[2] / 2},
+    target = target,
     orientation_target = entity
   }
-
-  return depot
-
 end
 
 function network_reader:get_corpse()
@@ -67,6 +82,7 @@ function network_reader:say(string)
 end
 
 function network_reader:update()
+  self:update_sticker()
   local behavior = self.entity.get_control_behavior()
   if not behavior then return end
 
