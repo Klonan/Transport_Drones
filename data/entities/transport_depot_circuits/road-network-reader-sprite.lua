@@ -6,7 +6,6 @@ return
     {
       {
         filename = "__Transport_Drones__/data/entities/transport_depot_circuits/road-network-reader.png",
-        frame_count = 1,
         height = 102,
         priority = "high",
         scale = 0.5,
@@ -22,7 +21,6 @@ return
       {
         draw_as_shadow = true,
         filename = "__base__/graphics/entity/combinator/constant-combinator-shadow.png",
-        frame_count = 1,
         height = 66,
         priority = "high",
         scale = 0.5,
@@ -43,7 +41,6 @@ return
     {
       {
         filename = "__Transport_Drones__/data/entities/transport_depot_circuits/road-network-reader.png",
-        frame_count = 1,
         height = 102,
         priority = "high",
         scale = 0.5,
@@ -59,7 +56,6 @@ return
       {
         draw_as_shadow = true,
         filename = "__base__/graphics/entity/combinator/constant-combinator-shadow.png",
-        frame_count = 1,
         height = 66,
         priority = "high",
         scale = 0.5,
@@ -80,7 +76,6 @@ return
     {
       {
         filename = "__Transport_Drones__/data/entities/transport_depot_circuits/road-network-reader.png",
-        frame_count = 1,
         height = 102,
         priority = "high",
         scale = 0.5,
@@ -96,7 +91,6 @@ return
       {
         draw_as_shadow = true,
         filename = "__base__/graphics/entity/combinator/constant-combinator-shadow.png",
-        frame_count = 1,
         height = 66,
         priority = "high",
         scale = 0.5,
@@ -117,7 +111,6 @@ return
     {
       {
         filename = "__Transport_Drones__/data/entities/transport_depot_circuits/road-network-reader.png",
-        frame_count = 1,
         height = 102,
         priority = "high",
         scale = 0.5,
@@ -133,7 +126,6 @@ return
       {
         draw_as_shadow = true,
         filename = "__base__/graphics/entity/combinator/constant-combinator-shadow.png",
-        frame_count = 1,
         height = 66,
         priority = "high",
         scale = 0.5,

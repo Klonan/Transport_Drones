@@ -193,6 +193,7 @@ end
 function fuel_depot:update_sticker()
 
   if self.rendering and self.rendering.valid then
+    self.rendering.target = {entity = self.entity, offset = {0, 0.5}}
     self.rendering.text = self:get_active_drone_count().."/"..self:get_drone_item_count()
     return
   end
@@ -200,14 +201,13 @@ function fuel_depot:update_sticker()
   self.rendering = rendering.draw_text
   {
     surface = self.entity.surface.index,
-    target = self.entity,
+    target = {entity = self.entity, offset = {0, 0.5}},
     text = self:get_active_drone_count().."/"..self:get_drone_item_count(),
     only_in_alt_mode = true,
     forces = {self.entity.force},
     color = {r = 1, g = 1, b = 1},
     alignment = "center",
-    scale = 2,
-    target_offset = {0, 0.5}
+    scale = 2
   }
 
 end

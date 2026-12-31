@@ -280,7 +280,7 @@ local update_supply_depot_gui = function(depot, gui, filter)
   if not holding_table then
     holding_table = gui.add{type = "table", column_count = 5, name = "table"}
   end
-  local visible = (not filter) or util.get_quality_item(depot.old_contents, filter.quality or util.normal_quality, filter.name)
+  local visible = (not filter) or (util.get_quality_item(depot.old_contents, filter.quality or util.normal_quality, filter.name) ~= nil)
   if visible then
     update_contents(holding_table, depot.old_contents)
   end
@@ -818,7 +818,13 @@ local on_gui_click = function(event)
     local depot_index = gui.name:sub(("open_depot_map_"):len() + 1)
     local depot = depot_common.get_depot_by_index(depot_index)
     if depot then
-      player.zoom_to_world(depot.entity.position, 1)
+      player.set_controller
+      {
+        type = defines.controllers.remote,
+        position = depot.entity.position,
+        surface = depot.entity.surface
+      }
+      player.zoom = 1
       close_gui(player)
     end
     return

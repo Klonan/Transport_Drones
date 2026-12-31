@@ -149,7 +149,7 @@ end
 
 util.base_player = function()
 
-  local player = util.table.deepcopy(data.raw.player.player or error("Wat man cmon why"))
+  local player = util.table.deepcopy(data.raw.character.character or error("Character prototype not found"))
   player.ticks_to_keep_gun = (600)
   player.ticks_to_keep_aiming_direction = (100)
   player.ticks_to_stay_in_combat = (600)
@@ -174,9 +174,7 @@ util.empty_sprite = function()
   {
     filename = util.path("data/tf_util/empty-sprite.png"),
     height = 1,
-    width = 1,
-    frame_count = 1,
-    direction_count = 1
+    width = 1
   }
 end
 

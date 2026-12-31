@@ -11,7 +11,6 @@ local depot_sprite = function(name, shift)
     filename = util.path("data/entities/transport_depot/"..name.."-depot-base.png"),
     width = 474,
     height = 335,
-    frame_count = 1,
     scale = mini_scale,
     shift = shift
   }

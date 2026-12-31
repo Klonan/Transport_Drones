@@ -28,15 +28,11 @@ end
 
 local caution_sprite =
 {
-  type = "sprite",
-  name = "caution-sprite",
   filename = util.path("data/entities/transport_depot/depot-caution.png"),
   width = 101,
   height = 72,
-  frame_count = 1,
   scale = 0.33,
   shift = shift,
-  direction_count = 1,
   draw_as_shadow = false,
   flags = {"terrain"}
 }
@@ -57,7 +53,6 @@ depot.name = "request-depot"
 depot.localised_name = {"request-depot"}
 depot.icon = util.path("data/entities/transport_depot/request-depot-icon.png")
 depot.icon_size = 216
-depot.icon_mipmaps = 0
 depot.collision_box = collision_box
 depot.selection_box = selection_box
 depot.max_health = 150
@@ -98,14 +93,11 @@ depot.module_slots = 0
 depot.minable = {result = "request-depot", mining_time = 1}
 depot.flags = {"placeable-neutral", "player-creation"}
 depot.next_upgrade = nil
-depot.scale_entity_info_icon = true
 depot.energy_usage = "1W"
 depot.gui_title_key = "transport-depot-choose-item"
 depot.energy_source =
 {
-  type = "void",
-  usage_priority = "secondary-input",
-  emissions_per_second_per_watt = 0.1
+  type = "void"
 }
 depot.placeable_by = {item = "request-depot", count = 1}
 
@@ -153,7 +145,6 @@ local supply_base = function(shift)
     filename = util.path("data/entities/transport_depot/supply-depot-base.png"),
     width = 474,
     height = 335,
-    frame_count = 1,
     scale = 0.45,
     shift = shift
   }
@@ -179,7 +170,6 @@ local supply_depot =
   -- Not "container" - a 3x3 depot has no business fast-replacing with 1x1 chests, and script
   -- state has to go through the normal build/remove events anyway.
   fast_replaceable_group = nil,
-  scale_info_icons = false,
   inventory_size = 100,
   open_sound = { filename = "__base__/sound/metallic-chest-open.ogg", volume = 0.5 },
   close_sound = { filename = "__base__/sound/metallic-chest-close.ogg", volume = 0.5 },
@@ -436,6 +426,7 @@ fluid_supply_depot.collision_box = collision_box
 fluid_supply_depot.selection_box = selection_box
 fluid_supply_depot.name = "fluid-depot"
 fluid_supply_depot.type = "furnace"
+fluid_supply_depot.gui_title_key = nil
 fluid_supply_depot.crafting_categories = {"transport-fluid-request"}
 fluid_supply_depot.source_inventory_size = 0
 fluid_supply_depot.result_inventory_size = 0
@@ -460,7 +451,7 @@ fluid_supply_depot.fluid_boxes =
     secondary_draw_orders = { north = -1, east = -1, west = -1}
   },
 }
-fluid_supply_depot.fluid_boxes_off_when_no_fluid_recipe = false
+fluid_supply_depot.fluid_boxes_off_when_no_fluid_recipe = nil
 
 local fluid_base = function(shift)
   return
@@ -648,10 +639,8 @@ data:extend(buffer_depot_items)
 local reader = util.copy(data.raw["constant-combinator"]["constant-combinator"])
 reader.name = "road-network-reader"
 reader.localised_name = {"road-network-reader"}
-reader.item_slot_count = 1
 reader.sprites = require(util.path("data/entities/transport_depot_circuits/road-network-reader-sprite"))
 reader.icon = util.path("data/entities/transport_depot_circuits/road-network-reader-icon.png")
-reader.icon_mipmaps = 0
 reader.icon_size = 72
 reader.minable.result = "road-network-reader"
 reader.radius_visualisation_specification =
